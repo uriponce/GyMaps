@@ -4,7 +4,7 @@ Web app full-stack para descubrir gimnasios cercanos en un mapa interactivo,
 combinando datos de **Google Places** con información propia y contenido
 generado por usuarios (reviews, precios, actividades, beneficios).
 
-![ref](references/ui%201.jpg)
+![Vista previa de GyMaps](docs/gymaps-preview.png)
 
 ---
 
@@ -14,7 +14,6 @@ generado por usuarios (reviews, precios, actividades, beneficios).
 Proyecto GyMaps/
 ├── backend/       Node.js + Express + PostgreSQL (o in-memory fallback)
 ├── frontend/      React + Vite + Tailwind (dark mode, Google Maps JS API)
-└── references/    Inspiración visual
 ```
 
 **Regla clave:** el frontend nunca llama a Google Places. Todo pasa por el backend:
