@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(47, 125, 253, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(245, 217, 10, 0.05), transparent 60%),
+    #07080b;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #20242f; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #2a2f3c; }
+
+@layer components {
+  .card {
+    @apply bg-ink-800/70 backdrop-blur-sm border border-ink-600/60 rounded-2xl shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-accent/40 hover:shadow-glow;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+           font-semibold transition-all duration-150 focus:outline-none
+           focus:ring-2 focus:ring-accent/50;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-ink-950 hover:brightness-110 active:brightness-95;
+  }
+  .btn-ghost {
+    @apply btn bg-ink-700/60 text-white hover:bg-ink-600/80 border border-ink-500/40;
+  }
+  .input {
+    @apply w-full bg-ink-800/80 border border-ink-500/60 rounded-xl
+           px-4 py-3 text-sm text-white placeholder:text-white/40
+           focus:outline-none focus:ring-2 focus:ring-accent/60
+           focus:border-accent/40 transition;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45;
+  }
+}
+
+/* Google Maps InfoWindow override */
+.gm-style .gm-style-iw-c { padding: 0 !important; background: #11141b !important; border-radius: 12px !important; box-shadow: 0 10px 32px rgba(0,0,0,.55) !important; }
+.gm-style .gm-style-iw-d { overflow: hidden !important; padding: 0 !important; }
+.gm-style .gm-style-iw-tc::after { background: #11141b !important; }
+.gm-ui-hover-effect { display: none !important; }

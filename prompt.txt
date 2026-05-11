@@ -1,0 +1,272 @@
+The instructions for this project are contained entirely in this file.
+Follow them strictly and do not assume missing requirements.
+
+
+Quiero que diseñes y desarrolles una aplicación full-stack llamada "GymMap".
+
+GymMap es una web app que permite explorar gimnasios cercanos en un mapa interactivo, combinando datos de Google Places con información propia y contenido generado por usuarios.
+
+La app debe ser moderna, escalable y pensada como un producto real.
+
+---
+
+🎯 OBJETIVO
+
+Crear una experiencia tipo dashboard + mapa para descubrir gimnasios cercanos, con datos enriquecidos por usuarios.
+
+---
+
+🎨 DISEÑO (ALTA PRIORIDAD)
+
+Estilo:
+- Dark mode moderno
+- Estética fitness (minimalista, elegante)
+- Inspirado en dashboards modernos + UX tipo Google Maps
+
+Colores:
+- Fondo: negro / gris oscuro
+- Acento: azul eléctrico o amarillo
+
+UX:
+- Fluida, rápida
+- Animaciones suaves
+- Interacción mapa + lista sincronizada
+
+---
+
+🖥️ LAYOUT
+
+1. Sidebar izquierdo:
+- Lista de gimnasios en cards
+- Scroll vertical
+- Cada card:
+  - nombre
+  - rating
+  - precio ("Estimado" si no hay dato)
+- Hover → resalta marker
+- Click → abre detalle
+
+2. Mapa principal:
+- Usar Google Maps JavaScript API
+- Tema oscuro
+- Marcadores personalizados
+- Click en marker → abre detalle
+
+3. Panel de detalle (overlay):
+- Imagen grande
+- Nombre
+- Rating
+- Descripción
+- Actividades
+- Beneficios
+- Botón de favoritos
+- Sección de reviews
+- Sección "Datos aportados por usuarios"
+
+4. Navbar:
+- Buscador
+- Filtros (precio, tipo, rating)
+
+---
+
+🧠 SINCRONIZACIÓN
+
+- Hover card → highlight marker
+- Click marker → enfocar card
+- Movimiento del mapa → actualizar lista
+
+---
+
+📡 ARQUITECTURA
+
+Separar claramente:
+
+- Frontend (React)
+- Backend (Node.js + Express)
+- Base de datos (PostgreSQL o Supabase)
+
+El frontend NO debe llamar directamente a Google Places.
+Debe usar el backend como intermediario.
+
+---
+
+📡 INTEGRACIÓN CON GOOGLE
+
+Usar Google Places API para obtener:
+
+- place_id
+- name
+- location
+- rating
+- photos
+
+El backend debe:
+
+- consultar Google Places
+- guardar gyms en la base si no existen
+- devolver datos combinados
+
+---
+
+🧱 BASE DE DATOS
+
+Diseñar e implementar las siguientes tablas:
+
+1. gyms
+- id (uuid)
+- place_id (unique)
+- name
+- lat
+- lng
+- address
+- created_at
+
+2. gym_details
+- id
+- gym_id (FK)
+- price_level
+- description
+- activities (json)
+- benefits (json)
+- updated_at
+
+3. users
+- id
+- email
+- password_hash
+- created_at
+
+4. reviews
+- id
+- gym_id (FK)
+- user_id (FK)
+- rating (1-5)
+- comment
+- created_at
+
+5. favorites
+- id
+- user_id (FK)
+- gym_id (FK)
+
+6. user_contributions
+- id
+- gym_id (FK)
+- user_id (FK)
+- field (price | activities | benefits)
+- value (json/text)
+- created_at
+
+---
+
+🧠 LÓGICA CLAVE (MUY IMPORTANTE)
+
+- NO sobrescribir datos
+- Permitir múltiples contribuciones por campo
+- Calcular valores mostrados dinámicamente:
+  - precio → promedio o más frecuente
+  - actividades → agregadas
+- Si no hay datos → mostrar "Estimado" o "Desconocido"
+
+Mostrar siempre:
+"Dato aportado por usuarios"
+
+---
+
+🔗 COMBINACIÓN DE DATOS
+
+El backend debe implementar una función que:
+
+- tome datos de Google Places
+- busque datos locales (details, reviews, contributions)
+- combine todo en un objeto único para el frontend
+
+---
+
+⚙️ ENDPOINTS BACKEND
+
+Implementar:
+
+GET /gyms
+- recibe lat/lng
+- llama a Google Places
+- guarda gyms nuevos
+- devuelve lista combinada
+
+GET /gyms/:id
+- devuelve detalle completo
+
+POST /reviews
+- crear review
+
+POST /contributions
+- agregar datos (precio, actividades, etc.)
+
+POST /favorites
+GET /favorites
+
+---
+
+🧩 FRONTEND
+
+Usar React con:
+
+Componentes:
+- MapView
+- Sidebar
+- GymCard
+- GymDetailPanel
+- Navbar
+- ReviewSection
+- AddDataForm
+
+Estado:
+- manejar estado global (Context o similar)
+
+---
+
+📁 ESTRUCTURA DEL PROYECTO
+
+El proyecto ya existe en:
+
+Proyecto GymMaps/
+
+Usar estructura:
+
+/frontend
+/backend
+/references
+
+Las imágenes dentro de /references deben ser usadas como inspiración visual.
+
+---
+
+🎨 ESTILO
+
+- UI moderna (tipo app premium)
+- Dark mode consistente
+- Cards con sombras suaves
+- Bordes redondeados
+
+---
+
+📦 OUTPUT
+
+Generar:
+
+- Proyecto completo frontend + backend
+- Código organizado
+- Integración con Google Maps
+- Base de datos configurada
+- Ejemplos funcionales
+- Mock data donde sea necesario
+
+---
+
+⚠️ IMPORTANTE
+
+- Código limpio y modular
+- No usar hacks
+- Pensado para escalar
+- Manejar errores correctamente
+- UI no debe romperse si faltan datos

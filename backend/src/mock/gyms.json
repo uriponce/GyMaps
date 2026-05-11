@@ -1,0 +1,74 @@
+[
+  {
+    "place_id": "mock_iron_forge",
+    "name": "Iron Forge Gym",
+    "lat": -34.5989,
+    "lng": -58.3808,
+    "address": "Av. Santa Fe 2100, Buenos Aires",
+    "rating": 4.7,
+    "photo_url": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "place_id": "mock_pulse_fitness",
+    "name": "Pulse Fitness Club",
+    "lat": -34.5875,
+    "lng": -58.3974,
+    "address": "Av. Corrientes 1800, Buenos Aires",
+    "rating": 4.4,
+    "photo_url": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "place_id": "mock_titan_strength",
+    "name": "Titan Strength Lab",
+    "lat": -34.6037,
+    "lng": -58.3816,
+    "address": "Av. 9 de Julio 1500, Buenos Aires",
+    "rating": 4.9,
+    "photo_url": "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "place_id": "mock_flow_studio",
+    "name": "Flow Studio",
+    "lat": -34.5810,
+    "lng": -58.4226,
+    "address": "Av. Cabildo 2400, Buenos Aires",
+    "rating": 4.6,
+    "photo_url": "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "place_id": "mock_urban_box",
+    "name": "Urban Box CrossTraining",
+    "lat": -34.6158,
+    "lng": -58.4333,
+    "address": "Av. Rivadavia 5000, Buenos Aires",
+    "rating": 4.8,
+    "photo_url": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "place_id": "mock_zen_yoga",
+    "name": "Zen Yoga House",
+    "lat": -34.5750,
+    "lng": -58.4008,
+    "address": "Av. Las Heras 2400, Buenos Aires",
+    "rating": 4.5,
+    "photo_url": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "place_id": "mock_core_lab",
+    "name": "Core Lab Performance",
+    "lat": -34.6091,
+    "lng": -58.3720,
+    "address": "Puerto Madero 400, Buenos Aires",
+    "rating": 4.7,
+    "photo_url": "https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "place_id": "mock_velocity",
+    "name": "Velocity Running Club",
+    "lat": -34.5553,
+    "lng": -58.4598,
+    "address": "Av. del Libertador 7000, Buenos Aires",
+    "rating": 4.3,
+    "photo_url": "https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=1200&q=80"
+  }
+]
